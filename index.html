@@ -1067,8 +1067,7 @@ body.arrastrando .hueco { border-color: #B8C3CF; background: transparent; }
 .mk-zona--activa { border: 2px dashed #B8C3CF; }
 .mk-zona--puesta, .mk-tz--puesta { border: 2px solid #6B35A0; background: rgba(107, 53, 160, 0.10); }
 .mk-zona.encima, .mk-tz.encima { border: 2px solid #1A7340; background: rgba(77, 209, 60, 0.20); }
-.mk-zona-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #55606E; margin-bottom: 4px; flex-wrap: wrap; }
-.mk-zona-cab > span:first-child { margin-right: auto; }
+.mk-zona-cab { display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: 12px; color: #55606E; margin-bottom: 4px; flex-wrap: wrap; }
 .mk-chip { display: inline-flex; align-items: center; gap: 2px; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #1A7340; background: #DDF2E5; border: 1px solid #1A7340; border-radius: 999px; padding: 2px 2px 2px 8px; }
 .mk-chip--niv { margin-left: 6px; vertical-align: middle; }
 .mk-quitar { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; border-radius: 999px; }
@@ -2282,7 +2281,7 @@ function mrPintarLz(c) {
   let zona = (n, h) => h, tit = (i, h) => h, cuenta = "";
   if (k === 1) {
     cuenta = `${Object.keys(m.zonas).length} de 7 zonas`;
-    zona = (n, h) => { const t = m.zonas[n]; if (!t && act == null) return h; return `<div class="mk-zona${act != null ? " mk-zona--activa" : t ? " mk-zona--puesta" : ""}" data-z="${n}"><div class="mk-zona-cab"><span>${MR_ZONAS[n]}</span>${t ? `<span class="mk-chip">${esc(t)}<button type="button" class="mk-quitar" data-z="${n}" aria-label="Quitar ${esc(t)} de ${MR_ZONAS[n]}">${icon("x", 12)}</button></span>` : ""}${act != null ? sueltaAquiHTML(`Soltar en ${MR_ZONAS[n]}`) : ""}</div>${h}</div>`; };
+    zona = (n, h) => { const t = m.zonas[n]; if (!t && act == null) return h; return `<div class="mk-zona${act != null ? " mk-zona--activa" : t ? " mk-zona--puesta" : ""}" data-z="${n}"><div class="mk-zona-cab">${t ? `<span class="mk-chip">${esc(t)}<button type="button" class="mk-quitar" data-z="${n}" aria-label="Quitar ${esc(t)} de ${MR_ZONAS[n]}">${icon("x", 12)}</button></span>` : ""}${act != null ? sueltaAquiHTML(`Soltar en ${MR_ZONAS[n]}`) : ""}</div>${h}</div>`; };
   } else if (k === 2) {
     cuenta = `${Object.keys(m.nv).length} de 9 textos decididos`;
     tit = (i, h) => { const v = m.nv[i]; if (!v && act == null) return h; return `<span class="mk-tz${act != null ? " mk-tz--activa" : v ? " mk-tz--puesta" : ""}" data-t="${i}">${h}${v ? `<span class="mk-chip mk-chip--niv">${v === "No es encabezado" ? "no es" : v}<button type="button" class="mk-quitar" data-t="${i}" aria-label="Quitar el nivel de ${esc(MR_CANDS[i])}">${icon("x", 12)}</button></span>` : ""}${act != null ? sueltaAquiHTML(`Soltar en ${MR_CANDS[i]}`) : ""}</span>`; };
