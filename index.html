@@ -1122,6 +1122,12 @@ div.consigna { margin: 0; font-size: 16px; }
 div.consigna p { margin: 0; }
 .consigna-lista { margin: 8px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
 .consigna code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Listas desplegables: la flecha nativa quedaba pegada al borde. Todas usan la misma flecha, con su espacio a la derecha */
+select.input, .arb-sel, .lz .dm-campo select, .lz .campo-v3 select { -webkit-appearance: none; appearance: none; background-repeat: no-repeat; background-size: 16px 16px; background-position: right 14px center; padding-right: 42px; }
+select.input { background-color: var(--fondo); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F1F5F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
+.arb-sel, .lz .dm-campo select, .lz .campo-v3 select { background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316202B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
+.arb-sel { padding-right: 32px; background-position: right 10px center; background-size: 14px 14px; }
 </style>
 </head>
 <body>
